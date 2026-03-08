@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco Castiglione — Regista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f2ede6;
+    --rust: #b84a2e;
+    --rust-dim: #7a3020;
+    --silver: #8a8a8a;
+    --line: rgba(10,10,10,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* --- NOISE TEXTURE OVERLAY --- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.6;
+  }
+
+  /* --- HEADER --- */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    background: rgba(242,237,230,0.92);
+    backdrop-filter: blur(8px);
+    z-index: 50;
+  }
+
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--rust); }
+
+  nav {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--silver);
+  }
+
+  /* --- HERO --- */
+  .hero {
+    min-height: 90vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 4rem;
+    gap: 4rem;
+    position: relative;
+  }
+
+  .hero::after {
+    content: 'RS';
+    position: absolute;
+    right: -0.05em;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(12rem, 22vw, 22rem);
+    font-weight: 300;
+    color: rgba(10,10,10,0.04);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 2rem;
+    height: 1px;
+    background: var(--rust);
+  }
+
+  h1 {
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--rust);
+  }
+
+  .hero-desc {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #444;
+    max-width: 480px;
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  /* CTA FORM INLINE */
+  .cta-form {
+    display: flex;
+    gap: 0;
+    max-width: 480px;
+  }
+
+  .cta-form input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    border: 1px solid var(--ink);
+    border-right: none;
+    background: transparent;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .cta-form input::placeholder { color: var(--silver); }
+  .cta-form input:focus { border-color: var(--rust); }
+
+  .cta-form button {
+    padding: 1rem 1.75rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+
+  .cta-form button:hover {
+    background: var(--rust);
+    border-color: var(--rust);
+  }
+
+  .form-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--silver);
+    margin-top: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* HERO RIGHT — VISUAL BLOCK */
+  .hero-visual {
+    position: relative;
+    height: 520px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .frame-outer {
+    width: 340px;
+    height: 440px;
+    border: 1px solid var(--ink);
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+  }
+
+  .frame-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    background: linear-gradient(160deg, #1a1a1a 0%, #0a0a0a 100%);
+  }
+
+  .frame-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 20%, rgba(184,74,46,0.25) 0%, transparent 60%);
+  }
+
+  .filmstrip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 1rem;
+    opacity: 0.15;
+  }
+
+  .strip-line {
+    height: 2px;
+    background: var(--paper);
+    width: 100%;
+    border-radius: 1px;
+  }
+
+  .frame-stat {
+    position: relative;
+    z-index: 2;
+    color: var(--paper);
+  }
+
+  .frame-stat .number {
+    font-size: 4rem;
+    font-weight: 300;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .frame-stat .number span {
+    font-size: 1.5rem;
+    color: var(--rust);
+  }
+
+  .frame-stat .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(242,237,230,0.5);
+    margin-top: 0.25rem;
+  }
+
+  .frame-tag {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    background: var(--rust);
+    color: var(--paper);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+  }
+
+  .float-pill {
+    position: absolute;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 0.6rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.08);
+  }
+
+  .pill-1 { bottom: 60px; right: -40px; }
+  .pill-2 { top: 80px; left: -50px; color: var(--rust); border-color: var(--rust); }
+
+  /* --- DIVIDER --- */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0 4rem;
+  }
+
+  /* --- SECTION: COSA RICEVI --- */
+  .section {
+    padding: 7rem 4rem;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 4rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--rust); }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3rem;
+  }
+
+  .card {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .card-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--silver);
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .card p {
+    font-size: 1rem;
+    color: #555;
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* --- MANIFESTO QUOTE --- */
+  .manifesto {
+    padding: 7rem 4rem;
+    background: var(--ink);
+    color: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .manifesto::before {
+    content: '"';
+    position: absolute;
+    top: -0.3em;
+    left: 3rem;
+    font-size: 20rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    color: rgba(242,237,230,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .manifesto blockquote {
+    font-size: clamp(1.6rem, 3vw, 2.8rem);
+    font-weight: 300;
+    line-height: 1.4;
+    font-style: italic;
+    max-width: 820px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .manifesto cite {
+    display: block;
+    margin-top: 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    font-style: normal;
+  }
+
+  /* --- NEWSLETTER SECTION --- */
+  .newsletter {
+    padding: 8rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .newsletter-left h2 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+
+  .newsletter-left h2 em { font-style: italic; color: var(--rust); }
+
+  .newsletter-left p {
+    font-size: 1.05rem;
+    color: #555;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .feature-list {
+    list-style: none;
+    margin-top: 1.5rem;
+  }
+
+  .feature-list li {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #444;
+  }
+
+  .feature-list li::before {
+    content: '→';
+    color: var(--rust);
+    flex-shrink: 0;
+  }
+
+  .newsletter-form {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem;
+    position: relative;
+  }
+
+  .newsletter-form::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 80% 0%, rgba(184,74,46,0.3) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .form-title {
+    font-size: 1.5rem;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .form-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: rgba(242,237,230,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(242,237,230,0.45);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: rgba(242,237,230,0.07);
+    border: 1px solid rgba(242,237,230,0.15);
+    color: var(--paper);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input::placeholder { color: rgba(242,237,230,0.25); }
+  .form-group input:focus { border-color: var(--rust); }
+
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    background: var(--rust);
+    color: var(--paper);
+    border: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    position: relative;
+    z-index: 2;
+    transition: background 0.2s;
+  }
+
+  .submit-btn:hover { background: var(--rust-dim); }
+
+  .privacy-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.55rem;
+    color: rgba(242,237,230,0.3);
+    letter-spacing: 0.05em;
+    margin-top: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 2.5rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--silver);
+  }
+
+  .footer-brand strong { color: var(--ink); }
+
+  .footer-links {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    color: var(--silver);
+    display: flex;
+    gap: 2rem;
+  }
+
+  .footer-links a { color: var(--silver); text-decoration: none; }
+  .footer-links a:hover { color: var(--rust); }
+
+  /* --- ANIMATIONS --- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-text > * {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .eyebrow { animation-delay: 0.1s; }
+  h1 { animation-delay: 0.25s; }
+  .hero-desc { animation-delay: 0.4s; }
+  .cta-form { animation-delay: 0.55s; }
+  .form-note { animation-delay: 0.65s; }
+
+  .hero-visual {
+    opacity: 0;
+    animation: fadeUp 0.9s ease 0.4s forwards;
+  }
+
+  /* SUCCESS STATE */
+  .success-msg {
+    display: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-top: 0.75rem;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    header { padding: 1.5rem 2rem; }
+    .hero { grid-template-columns: 1fr; padding: 4rem 2rem; min-height: auto; gap: 3rem; }
+    .hero::after { display: none; }
+    .hero-visual { height: 350px; }
+    .frame-outer { width: 260px; height: 340px; }
+    .pill-1, .pill-2 { display: none; }
+    .grid-3 { grid-template-columns: 1fr; gap: 2rem; }
+    .newsletter { grid-template-columns: 1fr; gap: 3rem; }
+    .section, .newsletter { padding: 5rem 2rem; }
+    .manifesto { padding: 5rem 2rem; }
+    footer { flex-direction: column; gap: 1rem; padding: 2rem; }
+    .divider { margin: 0 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#">Marco<span>.</span>Castiglione</a>
+  <nav>RobotStudio · Francofonte, Sicily</nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">Regista · VFX Artist · Autore</p>
+    <h1>Cinema<br>come atto<br><em>filosofico.</em></h1>
+    <p class="hero-desc">
+      Storie che nascono dall'incrocio tra intelligenza artificiale, 
+      artigianato cinematografico e pensiero critico. 
+      92 premi internazionali. Una poetica in divenire.
+    </p>
+    <form class="cta-form" id="heroForm" onsubmit="handleHeroSubmit(event)">
+      <input type="email" placeholder="La tua email" required>
+      <button type="submit">Iscriviti</button>
+    </form>
+    <p class="form-note">Nessuno spam. Solo cinema, AI e scrittura.</p>
+    <p class="success-msg" id="heroSuccess">✓ Benvenuto nella lista.</p>
+  </div>
+
+  <div class="hero-visual">
+    <div class="frame-outer">
+      <div class="frame-inner">
+        <div class="filmstrip">
+          <div class="strip-line"></div><div class="strip-line"></div>
+          <div class="strip-line"></div><div class="strip-line"></div>
+          <div class="strip-line"></div><div class="strip-line"></div>
+        </div>
+        <div class="frame-stat">
+          <div class="number">92<span>★</span></div>
+          <div class="label">Premi Internazionali · Precursor</div>
+        </div>
+        <div class="frame-tag">Robot Stories</div>
+      </div>
+    </div>
+    <div class="float-pill pill-1">VFX · AI · Sicilia</div>
+    <div class="float-pill pill-2">20+ anni di cinema</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- COSA RICEVI -->
+<section class="section">
+  <p class="section-label">Cosa trovi qui</p>
+  <h2 class="section-title">Non tutorial.<br><em>Pensiero applicato</em> al cinema.</h2>
+
+  <div class="grid-3">
+    <div class="card">
+      <p class="card-num">01 —</p>
+      <h3>Robot Stories</h3>
+      <p>Storie di fantascienza audio in italiano e inglese. Un universo narrativo in espansione, prodotto con pipeline AI e identità visiva cinematografica.</p>
+    </div>
+    <div class="card">
+      <p class="card-num">02 —</p>
+      <h3>Workflow · VFX · AI</h3>
+      <p>Come lavoro davvero. Breakdown di effetti visivi, metodi di produzione ibrida, riflessioni su cosa significa fare cinema con l'intelligenza artificiale.</p>
+    </div>
+    <div class="card">
+      <p class="card-num">03 —</p>
+      <h3>Scrittura e regia</h3>
+      <p>Sceneggiatura, direzione attori, montaggio narrativo. Non teoria accademica: pratiche vive, costruite in vent'anni di set, aule e schermo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO QUOTE -->
+<section class="manifesto">
+  <blockquote>
+    L'AI non accelera il mio processo creativo — lo amplifica. 
+    Mi apre universi narrativi che non avrei visto. 
+    È una strada panoramica, non un'autostrada.
+  </blockquote>
+  <cite>— Marco Castiglione, Regista · RobotStudio</cite>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-left">
+    <h2>Una newsletter<br>che vale <em>la pena leggere.</em></h2>
+    <p>
+      Ogni settimana — o quasi — una mail con quello che sta succedendo 
+      davvero nel mio studio: processi, dubbi, scoperte, link utili.
+    </p>
+    <p>
+      Niente contenuti di riempimento. Solo quello che trovo 
+      abbastanza interessante da condividere.
+    </p>
+    <ul class="feature-list">
+      <li>Robot Stories in anteprima — episodi prima del canale YouTube</li>
+      <li>Dietro le quinte di VFX e produzione AI</li>
+      <li>Riflessioni su cinema, scrittura e tecnologia</li>
+      <li>Risorse, tool e metodologie che uso davvero</li>
+    </ul>
+  </div>
+
+  <div class="newsletter-form">
+    <p class="form-title">Unisciti alla lista</p>
+    <p class="form-sub">Gratuito · Nessuno spam</p>
+
+    <form id="newsletterForm" onsubmit="handleNewsletterSubmit(event)">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" placeholder="Il tuo nome" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="la@tua.mail" required>
+      </div>
+      <button type="submit" class="submit-btn">Iscriviti alla Newsletter</button>
+    </form>
+
+    <p class="privacy-note" id="newsletterSuccess" style="display:none;color:rgba(184,74,46,0.9);font-size:0.65rem;">
+      ✓ Perfetto. Ti scrivo presto.
+    </p>
+    <p class="privacy-note">
+      Nessuna cessione dati a terzi. Cancellazione con un click.
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <strong>Marco Castiglione</strong> · RobotStudio · Francofonte, Sicily
+  </div>
+  <nav class="footer-links">
+    <a href="#">YouTube</a>
+    <a href="#">IMDb</a>
+    <a href="#">Robot Stories</a>
+    <a href="#">Contatti</a>
+  </nav>
+</footer>
+
+<script>
+  function handleHeroSubmit(e) {
+    e.preventDefault();
+    document.getElementById('heroForm').style.display = 'none';
+    document.querySelector('.form-note').style.display = 'none';
+    document.getElementById('heroSuccess').style.display = 'block';
+  }
+
+  function handleNewsletterSubmit(e) {
+    e.preventDefault();
+    document.getElementById('newsletterForm').style.display = 'none';
+    document.getElementById('newsletterSuccess').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
